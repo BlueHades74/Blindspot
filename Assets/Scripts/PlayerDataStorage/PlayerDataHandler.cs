@@ -1,52 +1,53 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Unity.Netcode;
-
-struct PlayerData
-{
-    public string username;
-
-    //Data
-    public int gamesWon;
-    public int infectedKills;
-    public int playersInfected;
-
-    public PlayerData(string name)
-    {
-        username = name;
-        gamesWon = 0;
-        infectedKills = 0;
-        playersInfected = 0;
-    }
-}
+using static UnityEngine.Audio.GeneratorInstance;
+using UnityEngine.SceneManagement;
 
 public class PlayerDataHandler : NetworkBehaviour
 {
+    //public static event System.Action<PlayerData> OnPlayerData;
+    public static event System.Action<ulong, PlayerData> AnnouncePlayerEntry;
+    public static event System.Action<ulong> AnnouncePlayerLeave;
+
     private Dictionary<ulong, PlayerData> dataStorage = new Dictionary<ulong, PlayerData>();
+
+    private GameObject userInterfaceReader;
 
     private void Awake()
     {
-        /*
+        PlayerDataHandler other = null;
         //Verify that this is a singleton
-        if (FindAnyObjectByType<PlayerDataHandler>())
+        if (other = FindAnyObjectByType<PlayerDataHandler>())
         {
-            Destroy(gameObject);
+            if (other != this) Destroy(gameObject);
         }
 
         //Set Don't Destroy On Load
         DontDestroyOnLoad(gameObject);
-        */
+    }
+
+    private void OnEnable()
+    {
+        UIReader.AnnounceExistence += GetUI;
+    }
+
+    private void OnDisable()
+    {
+        UIReader.AnnounceExistence -= GetUI;
     }
 
     public override void OnNetworkSpawn()
     {
         if (IsClient)
         {
+            ImportDictionaryRpc();
             FindClientRequestedUser();
         }
+        Debug.Log("DATA IS GOING");
 
         if (IsServer) NetworkManager.OnClientDisconnectCallback += OnClientDisconnect;
-        
+
         base.OnNetworkSpawn();
     }
 
@@ -60,7 +61,7 @@ public class PlayerDataHandler : NetworkBehaviour
     private void FindClientRequestedUser()
     {
         //Retrieve Username From Input Field
-        string username = "";
+        string username = userInterfaceReader.GetComponent<UIReader>().ReturnNameField();
 
         //Send to Rpc
         GeneratePlayerDataRpc(username);
@@ -68,17 +69,30 @@ public class PlayerDataHandler : NetworkBehaviour
 
     private void OnClientDisconnect(ulong clientID)
     {
+        Debug.Log("Enter");
         //Null check
         if (!dataStorage.ContainsKey(clientID)) return;
 
         //Do Disconnect Stuff
-
+        Debug.Log("Announce");
+        PlayerLeftRpc();
 
         //Remove from Dictionary
         dataStorage.Remove(clientID);
 
     }
 
+    private void GetUI(GameObject UI)
+    {
+        userInterfaceReader = UI;
+    }
+
+    public void JumpToBrianScene()
+    {
+        if (!IsServer) return;
+
+        NetworkManager.SceneManager.LoadScene("BrianWorkRoom", LoadSceneMode.Single);
+    }
 
     //RPCs 
     [Rpc(SendTo.Server)]
@@ -92,5 +106,40 @@ public class PlayerDataHandler : NetworkBehaviour
 
         PlayerData generatedData = new PlayerData(username);
         dataStorage.Add(clientID, generatedData);
+
+        NewPlayerJoinRpc(clientID, generatedData.ReturnName());
+    }
+
+    [Rpc(SendTo.Server)]
+    private void ImportDictionaryRpc(RpcParams rpcParams = default)
+    {
+        if (dataStorage.Count == 0) return;
+
+        foreach (ulong key in dataStorage.Keys)
+        {
+            GenerateListRpc(key, dataStorage[key].ReturnName(), RpcTarget.Single(rpcParams.Receive.SenderClientId, RpcTargetUse.Temp));
+        }
+    }
+
+    [Rpc(SendTo.Everyone)]
+    private void PlayerLeftRpc(RpcParams rpcParams = default)
+    {
+        AnnouncePlayerLeave(rpcParams.Receive.SenderClientId);
+    }
+
+    [Rpc(SendTo.Everyone)]
+    private void NewPlayerJoinRpc(ulong id,string data, RpcParams rpcParams = default)
+    {
+        var dataCopy = new PlayerData(data);
+
+        AnnouncePlayerEntry.Invoke(id, dataCopy);
+    }
+
+    [Rpc(SendTo.SpecifiedInParams)]
+    private void GenerateListRpc(ulong id, string data, RpcParams rpcParams = default)
+    {
+        var dataCopy = new PlayerData(data);
+
+        AnnouncePlayerEntry.Invoke(id, dataCopy);
     }
 }

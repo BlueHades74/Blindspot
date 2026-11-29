@@ -6,13 +6,29 @@ public class UIReader : MonoBehaviour
 {
     public static event System.Action<GameObject> AnnounceExistence;
 
+    [Header("Username Screen")]
+    [SerializeField] private GameObject userScreenParent;
+
     [Header("InputFields")]
-    [SerializeField] TMP_InputField usernameInputField;
-    [SerializeField] TMP_InputField joinCodeInputField;
+    [SerializeField] private TMP_InputField usernameInputField;
+    [SerializeField] private TMP_InputField joinCodeInputField;
 
     [Header("Buttons")]
-    [SerializeField] Button[] onlyUsernameBtns;
-    [SerializeField] Button[] bothFieldBtns;
+    [SerializeField] private Button[] onlyUsernameBtns;
+    [SerializeField] private Button[] bothFieldBtns;
+
+    [Header("----------------------------------------------------")]
+
+    [Header("Player List Screen")]
+
+    [Header("GameObjects")]
+    [SerializeField] private GameObject playerListParent;
+    [SerializeField] private GameObject statlineContainer;
+    [SerializeField] private TextMeshProUGUI joinCode;
+
+
+    [Header("Prefabs")]
+    [SerializeField] private GameObject statlinePrefab;
 
     private void OnEnable()
     {
@@ -20,6 +36,9 @@ public class UIReader : MonoBehaviour
         joinCodeInputField.onValueChanged.AddListener(InputFieldsUpdated);
 
         ConnectionManager.announceMessage += AcceptMessage;
+        ConnectionManager.AnnounceConnection += SwitchToRoom;
+
+        PlayerDataHandler.AnnouncePlayerEntry += AddStatline;
     }
 
     private void OnDisable()
@@ -28,6 +47,9 @@ public class UIReader : MonoBehaviour
         joinCodeInputField.onValueChanged.RemoveListener(InputFieldsUpdated);
 
         ConnectionManager.announceMessage -= AcceptMessage;
+        ConnectionManager.AnnounceConnection -= SwitchToRoom;
+
+        PlayerDataHandler.AnnouncePlayerEntry -= AddStatline;
     }
 
     private void Start()
@@ -65,6 +87,25 @@ public class UIReader : MonoBehaviour
         if (string.IsNullOrWhiteSpace(inputField.text)) return false;
 
         return true;
+    }
+
+    private void AddStatline(ulong id, PlayerData data)
+    {
+        GameObject display = Instantiate(statlinePrefab, statlineContainer.transform);
+        display.GetComponent<PlayerStatsDisplay>().SetStats(id, data);
+    }
+
+    private void SwitchToRoom(string text)
+    {
+        userScreenParent.SetActive(false);
+        playerListParent.SetActive(true);
+        
+        joinCode.text = text;
+    }
+
+    public string ReturnNameField()
+    {
+        return usernameInputField.text;
     }
 
     public string ReturnJoinField()

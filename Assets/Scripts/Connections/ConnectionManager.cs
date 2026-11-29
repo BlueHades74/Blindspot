@@ -11,7 +11,8 @@ using Unity.Netcode.Transports.UTP;
 public class ConnectionManager : MonoBehaviour
 {
     public static event Action<string> announceMessage;
-    public static event Action RequestJoinCode;
+    public static event Action<string> AnnounceConnection;
+
     public static ConnectionManager singletonInstance { get; private set; }
 
     private bool isBusy = false;
@@ -67,7 +68,8 @@ public class ConnectionManager : MonoBehaviour
 
             if (NetworkManager.Singleton.StartHost())
             {
-
+                announceMessage.Invoke("Connected!");
+                AnnounceConnection.Invoke(joinCode);
             }
             else
             {
@@ -103,7 +105,8 @@ public class ConnectionManager : MonoBehaviour
 
             if (NetworkManager.Singleton.StartClient())
             {
-
+                announceMessage.Invoke("Connected!");
+                AnnounceConnection.Invoke(joinCode);
             }
             else
             {
@@ -152,7 +155,7 @@ public class ConnectionManager : MonoBehaviour
         if (clientId != NetworkManager.Singleton.LocalClientId && !NetworkManager.Singleton.IsServer) ClearConnection();
     }
 
-    private void ClearConnection()
+    public void ClearConnection()
     {
         if (NetworkManager.Singleton.IsListening) NetworkManager.Singleton.Shutdown();
     }
