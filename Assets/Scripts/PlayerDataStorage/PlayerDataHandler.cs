@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Unity.Netcode;
 using static UnityEngine.Audio.GeneratorInstance;
+using UnityEngine.SceneManagement;
 
 public class PlayerDataHandler : NetworkBehaviour
 {
@@ -15,16 +16,15 @@ public class PlayerDataHandler : NetworkBehaviour
 
     private void Awake()
     {
-        /*
+        PlayerDataHandler other = null;
         //Verify that this is a singleton
-        if (FindAnyObjectByType<PlayerDataHandler>())
+        if (other = FindAnyObjectByType<PlayerDataHandler>())
         {
-            Destroy(gameObject);
+            if (other != this) Destroy(gameObject);
         }
 
         //Set Don't Destroy On Load
         DontDestroyOnLoad(gameObject);
-        */
     }
 
     private void OnEnable()
@@ -85,6 +85,13 @@ public class PlayerDataHandler : NetworkBehaviour
     private void GetUI(GameObject UI)
     {
         userInterfaceReader = UI;
+    }
+
+    public void JumpToBrianScene()
+    {
+        if (!IsServer) return;
+
+        NetworkManager.SceneManager.LoadScene("BrianWorkRoom", LoadSceneMode.Single);
     }
 
     //RPCs 
