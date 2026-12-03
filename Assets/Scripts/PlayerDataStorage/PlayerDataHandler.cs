@@ -47,6 +47,7 @@ public class PlayerDataHandler : NetworkBehaviour
         Debug.Log("DATA IS GOING");
 
         if (IsServer) NetworkManager.OnClientDisconnectCallback += OnClientDisconnect;
+        if (IsServer) NetworkManager.SceneManager.OnLoadEventCompleted += LoadSceneDetails;
 
         base.OnNetworkSpawn();
     }
@@ -54,6 +55,7 @@ public class PlayerDataHandler : NetworkBehaviour
     public override void OnNetworkDespawn()
     {
         if (IsServer) NetworkManager.OnClientDisconnectCallback -= OnClientDisconnect;
+        if (IsServer) NetworkManager.SceneManager.OnLoadEventCompleted -= LoadSceneDetails;
 
         base.OnNetworkDespawn();
     }
@@ -92,6 +94,11 @@ public class PlayerDataHandler : NetworkBehaviour
         if (!IsServer) return;
 
         NetworkManager.SceneManager.LoadScene("BrianWorkRoom", LoadSceneMode.Single);
+    }
+
+    private void LoadSceneDetails(string sceneName, LoadSceneMode loadSceneMode, List<ulong> clientsCompleted, List<ulong> clientsTimedOut)
+    {
+
     }
 
     //RPCs 
