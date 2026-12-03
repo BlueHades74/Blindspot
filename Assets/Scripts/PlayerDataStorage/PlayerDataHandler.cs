@@ -10,6 +10,8 @@ public class PlayerDataHandler : NetworkBehaviour
     public static event System.Action<ulong, PlayerData> AnnouncePlayerEntry;
     public static event System.Action<ulong> AnnouncePlayerLeave;
 
+    [SerializeField] private GameObject playerPrefab;
+
     private Dictionary<ulong, PlayerData> dataStorage = new Dictionary<ulong, PlayerData>();
 
     private GameObject userInterfaceReader;
@@ -98,7 +100,23 @@ public class PlayerDataHandler : NetworkBehaviour
 
     private void LoadSceneDetails(string sceneName, LoadSceneMode loadSceneMode, List<ulong> clientsCompleted, List<ulong> clientsTimedOut)
     {
+        //if (sceneName != "BrianWorkRoom") return;
 
+        Debug.Log("IN WORK ROOM");
+
+        foreach (ulong clientId in clientsCompleted)
+        {
+            SpawnMatchPlayer(clientId);
+        }
+    }
+
+    private void SpawnMatchPlayer(ulong clientId)
+    {
+        if (NetworkManager.Singleton.ConnectedClients[clientId].PlayerObject == null) return;
+
+        GameObject character = Instantiate(playerPrefab);
+        character.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId, true);
+        Debug.Log("SPAWN");
     }
 
     //RPCs 
