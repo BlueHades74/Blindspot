@@ -10,6 +10,8 @@ public class PlayerDataHandler : NetworkBehaviour
     public static event System.Action<ulong, PlayerData> AnnouncePlayerEntry;
     public static event System.Action<ulong> AnnouncePlayerLeave;
 
+    [SerializeField] private GameObject playerPrefab;
+
     private Dictionary<ulong, PlayerData> dataStorage = new Dictionary<ulong, PlayerData>();
 
     private GameObject userInterfaceReader;
@@ -47,6 +49,7 @@ public class PlayerDataHandler : NetworkBehaviour
         Debug.Log("DATA IS GOING");
 
         if (IsServer) NetworkManager.OnClientDisconnectCallback += OnClientDisconnect;
+        if (IsServer) NetworkManager.SceneManager.OnLoadEventCompleted += LoadSceneDetails;
 
         base.OnNetworkSpawn();
     }
@@ -54,6 +57,7 @@ public class PlayerDataHandler : NetworkBehaviour
     public override void OnNetworkDespawn()
     {
         if (IsServer) NetworkManager.OnClientDisconnectCallback -= OnClientDisconnect;
+        if (IsServer) NetworkManager.SceneManager.OnLoadEventCompleted -= LoadSceneDetails;
 
         base.OnNetworkDespawn();
     }
@@ -91,7 +95,30 @@ public class PlayerDataHandler : NetworkBehaviour
     {
         if (!IsServer) return;
 
-        NetworkManager.SceneManager.LoadScene("BrianWorkRoom", LoadSceneMode.Single);
+        NetworkManager.SceneManager.LoadScene("BrianRoomCopy", LoadSceneMode.Single);
+    }
+
+    private void LoadSceneDetails(string sceneName, LoadSceneMode loadSceneMode, List<ulong> clientsCompleted, List<ulong> clientsTimedOut)
+    {
+        if (sceneName != "BrianRoomCopy") return;
+
+        Debug.Log("IN WORK ROOM");
+
+        Debug.Log(clientsCompleted.Count);
+
+        foreach (ulong clientId in clientsCompleted)
+        {
+            SpawnMatchPlayer(clientId);
+        }
+    }
+
+    private void SpawnMatchPlayer(ulong clientId)
+    {
+        if (NetworkManager.Singleton.ConnectedClients[clientId].PlayerObject != null) return;
+
+        GameObject character = Instantiate(playerPrefab);
+        character.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId, true);
+        Debug.Log("SPAWN");
     }
 
     //RPCs 
@@ -124,7 +151,7 @@ public class PlayerDataHandler : NetworkBehaviour
     [Rpc(SendTo.Everyone)]
     private void PlayerLeftRpc(RpcParams rpcParams = default)
     {
-        AnnouncePlayerLeave(rpcParams.Receive.SenderClientId);
+        AnnouncePlayerLeave?.Invoke(rpcParams.Receive.SenderClientId);
     }
 
     [Rpc(SendTo.Everyone)]
@@ -132,7 +159,7 @@ public class PlayerDataHandler : NetworkBehaviour
     {
         var dataCopy = new PlayerData(data);
 
-        AnnouncePlayerEntry.Invoke(id, dataCopy);
+        AnnouncePlayerEntry?.Invoke(id, dataCopy);
     }
 
     [Rpc(SendTo.SpecifiedInParams)]
@@ -140,6 +167,6 @@ public class PlayerDataHandler : NetworkBehaviour
     {
         var dataCopy = new PlayerData(data);
 
-        AnnouncePlayerEntry.Invoke(id, dataCopy);
+        AnnouncePlayerEntry?.Invoke(id, dataCopy);
     }
 }

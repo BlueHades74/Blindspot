@@ -14,5 +14,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/TestLobby.unity
     guid: aeb59a3261b3dd7478b5b089ec83d8df
+  - enabled: 1
+    path: Assets/Scenes/BrianRoomCopy.unity
+    guid: 5f2eefa886b4b194190247a433bd98dc
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
