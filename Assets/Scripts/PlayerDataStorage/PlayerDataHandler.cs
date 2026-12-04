@@ -95,14 +95,16 @@ public class PlayerDataHandler : NetworkBehaviour
     {
         if (!IsServer) return;
 
-        NetworkManager.SceneManager.LoadScene("BrianWorkRoom", LoadSceneMode.Single);
+        NetworkManager.SceneManager.LoadScene("BrianRoomCopy", LoadSceneMode.Single);
     }
 
     private void LoadSceneDetails(string sceneName, LoadSceneMode loadSceneMode, List<ulong> clientsCompleted, List<ulong> clientsTimedOut)
     {
-        //if (sceneName != "BrianWorkRoom") return;
+        if (sceneName != "BrianRoomCopy") return;
 
         Debug.Log("IN WORK ROOM");
+
+        Debug.Log(clientsCompleted.Count);
 
         foreach (ulong clientId in clientsCompleted)
         {
@@ -112,7 +114,7 @@ public class PlayerDataHandler : NetworkBehaviour
 
     private void SpawnMatchPlayer(ulong clientId)
     {
-        if (NetworkManager.Singleton.ConnectedClients[clientId].PlayerObject == null) return;
+        if (NetworkManager.Singleton.ConnectedClients[clientId].PlayerObject != null) return;
 
         GameObject character = Instantiate(playerPrefab);
         character.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId, true);
@@ -149,7 +151,7 @@ public class PlayerDataHandler : NetworkBehaviour
     [Rpc(SendTo.Everyone)]
     private void PlayerLeftRpc(RpcParams rpcParams = default)
     {
-        AnnouncePlayerLeave(rpcParams.Receive.SenderClientId);
+        AnnouncePlayerLeave?.Invoke(rpcParams.Receive.SenderClientId);
     }
 
     [Rpc(SendTo.Everyone)]
@@ -157,7 +159,7 @@ public class PlayerDataHandler : NetworkBehaviour
     {
         var dataCopy = new PlayerData(data);
 
-        AnnouncePlayerEntry.Invoke(id, dataCopy);
+        AnnouncePlayerEntry?.Invoke(id, dataCopy);
     }
 
     [Rpc(SendTo.SpecifiedInParams)]
@@ -165,6 +167,6 @@ public class PlayerDataHandler : NetworkBehaviour
     {
         var dataCopy = new PlayerData(data);
 
-        AnnouncePlayerEntry.Invoke(id, dataCopy);
+        AnnouncePlayerEntry?.Invoke(id, dataCopy);
     }
 }
