@@ -59,6 +59,8 @@ public class PlayerDataHandler : NetworkBehaviour
         if (IsServer) NetworkManager.OnClientDisconnectCallback -= OnClientDisconnect;
         if (IsServer) NetworkManager.SceneManager.OnLoadEventCompleted -= LoadSceneDetails;
 
+        dataStorage.Clear();
+
         base.OnNetworkDespawn();
     }
 

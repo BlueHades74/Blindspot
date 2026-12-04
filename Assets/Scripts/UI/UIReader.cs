@@ -35,8 +35,9 @@ public class UIReader : MonoBehaviour
         usernameInputField.onValueChanged.AddListener(InputFieldsUpdated);
         joinCodeInputField.onValueChanged.AddListener(InputFieldsUpdated);
 
-        ConnectionManager.announceMessage += AcceptMessage;
+        ConnectionManager.AnnounceMessage += AcceptMessage;
         ConnectionManager.AnnounceConnection += SwitchToRoom;
+        ConnectionManager.AnnounceDisconnection += SwitchToUsername;
 
         PlayerDataHandler.AnnouncePlayerEntry += AddStatline;
     }
@@ -46,8 +47,9 @@ public class UIReader : MonoBehaviour
         usernameInputField.onValueChanged.RemoveListener(InputFieldsUpdated);
         joinCodeInputField.onValueChanged.RemoveListener(InputFieldsUpdated);
 
-        ConnectionManager.announceMessage -= AcceptMessage;
+        ConnectionManager.AnnounceMessage -= AcceptMessage;
         ConnectionManager.AnnounceConnection -= SwitchToRoom;
+        ConnectionManager.AnnounceDisconnection -= SwitchToUsername;
 
         PlayerDataHandler.AnnouncePlayerEntry -= AddStatline;
     }
@@ -101,6 +103,17 @@ public class UIReader : MonoBehaviour
         playerListParent.SetActive(true);
         
         joinCode.text = text;
+    }
+
+    private void SwitchToUsername()
+    {
+        userScreenParent.SetActive(true);
+        playerListParent.SetActive(false);
+
+        for (int i = 0; i < statlineContainer.transform.childCount; i++)
+        {
+            Destroy(statlineContainer.transform.GetChild(0).gameObject);
+        }
     }
 
     public string ReturnNameField()
