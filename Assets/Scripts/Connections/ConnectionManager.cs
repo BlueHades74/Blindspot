@@ -7,11 +7,13 @@ using UnityEngine;
 using System.Threading.Tasks;
 using System;
 using Unity.Netcode.Transports.UTP;
+using UnityEngine.SceneManagement;
 
 public class ConnectionManager : MonoBehaviour
 {
-    public static event Action<string> announceMessage;
+    public static event Action<string> AnnounceMessage;
     public static event Action<string> AnnounceConnection;
+    public static event Action AnnounceDisconnection;
 
     public static ConnectionManager singletonInstance { get; private set; }
 
@@ -59,7 +61,7 @@ public class ConnectionManager : MonoBehaviour
 
         try
         {
-            announceMessage.Invoke("Connecting...");
+            AnnounceMessage.Invoke("Connecting...");
             await InitializeUnityServices();
             Allocation alloc = await RelayService.Instance.CreateAllocationAsync(15); //-----------------------------------------------------
             UnityTransport transport = NetworkManager.Singleton.GetComponent<UnityTransport>();
@@ -68,7 +70,7 @@ public class ConnectionManager : MonoBehaviour
 
             if (NetworkManager.Singleton.StartHost())
             {
-                announceMessage.Invoke("Connected!");
+                AnnounceMessage.Invoke("Connected!");
                 AnnounceConnection.Invoke(joinCode);
             }
             else
@@ -79,7 +81,7 @@ public class ConnectionManager : MonoBehaviour
         catch (Exception e)
         {
             Debug.LogError("Host failed in Connection Manager. Message: " + e.Message);
-            announceMessage.Invoke("Host Failed");
+            AnnounceMessage.Invoke("Host Failed");
         }
         finally
         {
@@ -94,7 +96,7 @@ public class ConnectionManager : MonoBehaviour
 
         try
         {
-            announceMessage.Invoke("Connecting...");
+            AnnounceMessage.Invoke("Connecting...");
 
             joinCode = userInterfaceReader.GetComponent<UIReader>().ReturnJoinField();
 
@@ -105,7 +107,7 @@ public class ConnectionManager : MonoBehaviour
 
             if (NetworkManager.Singleton.StartClient())
             {
-                announceMessage.Invoke("Connected!");
+                AnnounceMessage.Invoke("Connected!");
                 AnnounceConnection.Invoke(joinCode);
             }
             else
@@ -116,7 +118,7 @@ public class ConnectionManager : MonoBehaviour
         catch (Exception e)
         {
             Debug.LogError("Join failed in Connection Manager. Message: " + e.Message);
-            announceMessage.Invoke("Join Failed");
+            AnnounceMessage.Invoke("Join Failed");
         }
         finally
         {
@@ -139,7 +141,7 @@ public class ConnectionManager : MonoBehaviour
         catch (Exception e)
         {
             Debug.LogError("Initialization Failed in Connection Manager. Message: " + e.Message);
-            announceMessage.Invoke("Initialize Failed");
+            AnnounceMessage.Invoke("Initialize Failed");
 
             throw;
         }
@@ -152,12 +154,21 @@ public class ConnectionManager : MonoBehaviour
 
     private void OnClientDisconnected(ulong clientId)
     {
-        if (clientId != NetworkManager.Singleton.LocalClientId && !NetworkManager.Singleton.IsServer) ClearConnection();
+        if (clientId == NetworkManager.Singleton.LocalClientId && !NetworkManager.Singleton.IsServer) ClearConnection();
     }
 
     public void ClearConnection()
     {
         if (NetworkManager.Singleton.IsListening) NetworkManager.Singleton.Shutdown();
+
+        if (SceneManager.GetActiveScene().name == "TestLobby")
+        {
+            AnnounceDisconnection?.Invoke();
+        }
+        else
+        {
+            SceneManager.LoadScene("TestLobby");
+        }
     }
 
     private void GetUI(GameObject UI)
