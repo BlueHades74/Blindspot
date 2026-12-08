@@ -386,7 +386,7 @@ Transform:
   m_GameObject: {fileID: 939676303341501910}
   serializedVersion: 2
   m_LocalRotation: {x: 0.20820862, y: 0.5720486, z: 0.27134278, w: 0.7455084}
-  m_LocalPosition: {x: 0, y: -0.3955554, z: 0.124}
+  m_LocalPosition: {x: -1.132, y: -0.3955554, z: 0.124}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1719,13 +1719,12 @@ GameObject:
   - component: {fileID: 1371876463186176435}
   - component: {fileID: 3543259193575047671}
   - component: {fileID: 8577172787790141058}
-  - component: {fileID: 4136278388279414693}
-  - component: {fileID: 5715767476917725074}
   - component: {fileID: 2312529382440124552}
   - component: {fileID: 885652958713054317}
+  - component: {fileID: 2033387398003969154}
   m_Layer: 0
   m_Name: Z-Player
-  m_TagString: Player
+  m_TagString: Z Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1760,7 +1759,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 10881055
+  GlobalObjectIdHash: 850005881
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -1835,10 +1834,10 @@ MonoBehaviour:
     m_ActionName: 'Player/WASD[/Keyboard/w,/Keyboard/s,/Keyboard/a,/Keyboard/d]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4136278388279414693}
-        m_TargetAssemblyTypeName: PlayerBulletMovement, Assembly-CSharp
-        m_MethodName: OnShoot
-        m_Mode: 0
+      - m_Target: {fileID: 2033387398003969154}
+        m_TargetAssemblyTypeName: ZPlayerAttack, Assembly-CSharp
+        m_MethodName: Swing
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -1850,19 +1849,7 @@ MonoBehaviour:
     m_ActionId: fe3938a5-622c-405e-9321-da72e4c2936b
     m_ActionName: 'Player/Fire Gun[/Mouse/leftButton]'
   - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 5715767476917725074}
-        m_TargetAssemblyTypeName: TurnOnOffFlashlight, Assembly-CSharp
-        m_MethodName: OnToggleFlashlight
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
     m_ActionId: 102c2623-81db-4bb4-bc68-4c9531bc1d0a
     m_ActionName: 'Player/Toggle Flashlight[/Mouse/rightButton]'
   - m_PersistentCalls:
@@ -1974,36 +1961,6 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   moveSpeed: 2
   playerCam: {fileID: 1070619547094400845}
---- !u!114 &4136278388279414693
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3664449455829605968}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6ecd90c7ce5871443bcd9dd9a3191517, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerBulletMovement
-  ShowTopMostFoldoutHeaderGroup: 1
-  bulletPrefab: {fileID: 3584506235833321038, guid: 2ab1edb4d1988a94a9aee85b8beee98e, type: 3}
-  firePoint: {fileID: 0}
-  bulletSpeed: 50
---- !u!114 &5715767476917725074
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3664449455829605968}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 087bfca72bc67424e9b339d9c9edb289, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TurnOnOffFlashlight
-  ShowTopMostFoldoutHeaderGroup: 1
-  light: {fileID: 0}
 --- !u!95 &2312529382440124552
 Animator:
   serializedVersion: 7
@@ -2050,6 +2007,19 @@ MonoBehaviour:
       Synchronize: 0
       ParameterType: 4
   AnimatorParametersExpanded: 0
+--- !u!114 &2033387398003969154
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3664449455829605968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 298f181a4a1a5cc40b4d82b34b52e729, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZPlayerAttack
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!1 &4213246065685655077
 GameObject:
   m_ObjectHideFlags: 0
