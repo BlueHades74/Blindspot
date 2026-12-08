@@ -3,40 +3,51 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(CharacterController))]
 public class Movement : NetworkBehaviour
 {
-    [SerializeField] private float moveSpeed = 5;
-    private Vector2 move;
-    private Rigidbody rb;
+    [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private float gravity = -9.81f;
+    [SerializeField] private CinemachineCamera playerCam;
 
-    [SerializeField] CinemachineCamera playerCam;
+    private CharacterController controller;
+    private Vector2 moveInput;
+    private float verticalVelocity;
 
-    private void Start()
+    public override void OnNetworkSpawn()
     {
-        rb = GetComponent<Rigidbody>();
-        UpdateStartingPriority();
+        // for other players, turn off monobehaviour methods
+        if (!IsOwner) 
+        {
+            enabled = false;
+            return;
+        }
+        
+        controller = GetComponent<CharacterController>();
+        playerCam.Priority = 5;
     }
 
     public void OnMove(InputAction.CallbackContext context)
     {
         if (!IsOwner) return;
-        move = context.ReadValue<Vector2>();
-        move *= moveSpeed;
-        Debug.Log($"Movement values: {move.x}, {move.y}");
+        moveInput = context.ReadValue<Vector2>();
     }
 
-    private void FixedUpdate()
+    private void Update()
     {
         if (!IsOwner) return;
-        Vector3 moveDirection = (transform.forward * move.y) + (transform.right * move.x);
 
-        rb.linearVelocity = new Vector3(moveDirection.x * moveSpeed, rb.linearVelocity.y, moveDirection.z * moveSpeed);
-    }
+        // Keep player snapped to ground and stairs
+        if (controller.isGrounded && verticalVelocity < 0)
+        {
+            verticalVelocity = -2f;
+        }
 
-    private void UpdateStartingPriority()
-    {
-        if (!IsOwner) return;
-        // anything above 0 (other cams priority)
-        playerCam.Priority = 5; 
+        verticalVelocity += gravity * Time.deltaTime;
+
+        Vector3 moveDirection = (transform.forward * moveInput.y) + (transform.right * moveInput.x);
+        Vector3 finalVelocity = (moveDirection * moveSpeed) + (Vector3.up * verticalVelocity);
+
+        controller.Move(finalVelocity * Time.deltaTime);
     }
 }
