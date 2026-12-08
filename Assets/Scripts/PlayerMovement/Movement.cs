@@ -16,9 +16,6 @@ public class Movement : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        controller = GetComponent<CharacterController>();
-        controller.enabled = IsOwner;
-
         // for other players, turn off monobehaviour methods
         if (!IsOwner) 
         {
@@ -26,6 +23,7 @@ public class Movement : NetworkBehaviour
             return;
         }
         
+        controller = GetComponent<CharacterController>();
         playerCam.Priority = 5;
     }
 

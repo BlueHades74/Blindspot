@@ -1646,13 +1646,14 @@ GameObject:
   - component: {fileID: 7954515081347773584}
   - component: {fileID: 7856211868387128132}
   - component: {fileID: 1371876463186176435}
+  - component: {fileID: -8747095848455441116}
   - component: {fileID: 8577172787790141058}
-  - component: {fileID: 4136278388279414693}
   - component: {fileID: 5715767476917725074}
   - component: {fileID: 828459592912078643}
   - component: {fileID: 7742948566669403703}
   - component: {fileID: 4583754289557490869}
   - component: {fileID: 6797644029787099737}
+  - component: {fileID: 769006764047660276}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1692,17 +1693,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 666517350
+  GlobalObjectIdHash: 1147478329
   InScenePlacedSourceGlobalObjectIdHash: 666517350
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 1
+  m_InScenePlaced: 0
   ActiveSceneSynchronization: 0
-  SceneMigrationSynchronization: 0
-  SpawnWithObservers: 0
+  SceneMigrationSynchronization: 1
+  SpawnWithObservers: 1
   DontDestroyWithOwner: 0
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
@@ -1750,7 +1751,7 @@ MonoBehaviour:
     m_ActionName: 'Player/WASD[/Keyboard/w,/Keyboard/s,/Keyboard/a,/Keyboard/d]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4136278388279414693}
+      - m_Target: {fileID: 769006764047660276}
         m_TargetAssemblyTypeName: PlayerBulletMovement, Assembly-CSharp
         m_MethodName: OnShoot
         m_Mode: 0
@@ -1919,6 +1920,29 @@ MonoBehaviour:
   SwitchTransformSpaceWhenParented: 0
   Interpolate: 1
   SlerpPosition: 0
+--- !u!114 &-8747095848455441116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3664449455829605968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13f501b96cc89f74992c26d358069e79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerState
+  ShowTopMostFoldoutHeaderGroup: 1
+  IsZombie:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
+  maxHealth: 10
+  zombieMat: {fileID: 2100000, guid: 2363ec1a7f6919341bc02338e52dc4cb, type: 2}
+  gun: {fileID: 7350971373423909515}
+  flashlight: {fileID: 5776679966508761752}
+  sword: {fileID: 1218041631183304229}
 --- !u!114 &8577172787790141058
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1935,22 +1959,6 @@ MonoBehaviour:
   moveSpeed: 2
   gravity: -9.81
   playerCam: {fileID: 1070619547094400845}
---- !u!114 &4136278388279414693
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3664449455829605968}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6ecd90c7ce5871443bcd9dd9a3191517, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerBulletMovement
-  ShowTopMostFoldoutHeaderGroup: 1
-  bulletPrefab: {fileID: 3584506235833321038, guid: 2ab1edb4d1988a94a9aee85b8beee98e, type: 3}
-  firePoint: {fileID: 830569095052347329}
-  bulletSpeed: 50
 --- !u!114 &5715767476917725074
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2049,6 +2057,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZPlayerAttack
   ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &769006764047660276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3664449455829605968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ecd90c7ce5871443bcd9dd9a3191517, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerBulletMovement
+  ShowTopMostFoldoutHeaderGroup: 1
+  bulletPrefab: {fileID: 3584506235833321038, guid: 2ab1edb4d1988a94a9aee85b8beee98e, type: 3}
+  firePoint: {fileID: 830569095052347329}
 --- !u!1 &3771847187372414392
 GameObject:
   m_ObjectHideFlags: 0
