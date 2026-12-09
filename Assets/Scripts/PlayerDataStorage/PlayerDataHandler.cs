@@ -9,6 +9,7 @@ public class PlayerDataHandler : NetworkBehaviour
     //public static event System.Action<PlayerData> OnPlayerData;
     public static event System.Action<ulong, PlayerData> AnnouncePlayerEntry;
     public static event System.Action<ulong> AnnouncePlayerLeave;
+    public static event System.Action AnnouncePlayersSpawned;
 
     [SerializeField] private GameObject playerPrefab;
 
@@ -112,6 +113,7 @@ public class PlayerDataHandler : NetworkBehaviour
         {
             SpawnMatchPlayer(clientId);
         }
+        AnnouncePlayersSpawned.Invoke();
     }
 
     private void SpawnMatchPlayer(ulong clientId)

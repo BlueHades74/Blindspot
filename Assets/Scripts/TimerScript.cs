@@ -15,7 +15,7 @@ public class TimerScript : NetworkBehaviour
     [SerializeField] private int countdownLengthInSeconds;
     [SerializeField] private float timeUntilReveal;
 
-    private NetworkVariable<bool> started;
+    private NetworkVariable<bool> started = new NetworkVariable<bool>();
 
     private float currentTime;
     private float originalTimeDotTime;
@@ -25,18 +25,19 @@ public class TimerScript : NetworkBehaviour
     private void OnEnable()
     {
         started.OnValueChanged += StartUpdated;
-        if (IsServer) NetworkManager.Singleton.SceneManager.OnLoadEventCompleted += PlayersLoaded;
+        PlayerDataHandler.AnnouncePlayersSpawned += StartCountdown;
     }
 
     private void OnDisable()
     {
         started.OnValueChanged -= StartUpdated;
-        if (IsServer) NetworkManager.Singleton.SceneManager.OnLoadEventCompleted -= PlayersLoaded;
+        PlayerDataHandler.AnnouncePlayersSpawned -= StartCountdown;
     }
 
     private void Update()
     {
         if (!started.Value) return;
+        Debug.Log("In 3");
         currentTime = Time.time - originalTimeDotTime;
 
         timeLeft = Mathf.Clamp(timeLimitInSeconds - currentTime, 0, timeLimitInSeconds);
@@ -52,6 +53,7 @@ public class TimerScript : NetworkBehaviour
     {
         if (currentState)
         {
+            originalTimeDotTime = Time.time;
             AnnounceGameStart?.Invoke();
         }
         else
@@ -60,14 +62,10 @@ public class TimerScript : NetworkBehaviour
         }
     }
 
-    private void PlayersLoaded(string sceneName, LoadSceneMode loadSceneMode, List<ulong> clientsCompleted, List<ulong> clientsTimedOut)
-    {
-        StartCountdown();
-    }
-
     private void StartCountdown()
     {
         if (!IsServer) return;
+        Debug.Log("In 2");
         countdown = countdownLengthInSeconds;
         if (countdown > 0)
         {
@@ -89,7 +87,7 @@ public class TimerScript : NetworkBehaviour
         }
         else
         {
-            AnnounceTimePrintString(string.Empty);
+            AnnounceTimePrintString?.Invoke(string.Empty);
             started.Value = true;
         }
     }
