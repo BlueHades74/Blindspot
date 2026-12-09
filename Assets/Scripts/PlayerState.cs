@@ -57,7 +57,7 @@ public class PlayerState : NetworkBehaviour
         IsZombie.Value = true;
         
         // I need to disable the player visuals to show the death
-        //PlayerInvisClientRpc(true);
+        PlayerInvisClientRpc(true);
         // maybe add a blood splatter effect or something
         currentHealth = maxHealth;
         StartCoroutine(DeathTimer());
@@ -91,7 +91,7 @@ public class PlayerState : NetworkBehaviour
     [ClientRpc]
     private void PlayerInvisClientRpc(bool makeInvis)
     {
-        visuals.SetActive(makeInvis);
+        visuals.SetActive(!makeInvis);
     }
 
     private IEnumerator DeathTimer()
@@ -100,6 +100,6 @@ public class PlayerState : NetworkBehaviour
         yield return new WaitForSeconds(deathTime);
 
         RespawnClientRpc(MapSpawnManager.Instance.GetSpawn(IsZombie.Value).position);
-        //PlayerInvisClientRpc(false);
+        PlayerInvisClientRpc(false);
     }
 }
