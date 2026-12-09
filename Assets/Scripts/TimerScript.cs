@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class TimerScript : NetworkBehaviour
 {
@@ -23,11 +25,13 @@ public class TimerScript : NetworkBehaviour
     private void OnEnable()
     {
         started.OnValueChanged += StartUpdated;
+        if (IsServer) NetworkManager.Singleton.SceneManager.OnLoadEventCompleted += PlayersLoaded;
     }
 
     private void OnDisable()
     {
         started.OnValueChanged -= StartUpdated;
+        if (IsServer) NetworkManager.Singleton.SceneManager.OnLoadEventCompleted -= PlayersLoaded;
     }
 
     private void Update()
@@ -54,6 +58,11 @@ public class TimerScript : NetworkBehaviour
         {
             AnnounceGameStop?.Invoke();
         }
+    }
+
+    private void PlayersLoaded(string sceneName, LoadSceneMode loadSceneMode, List<ulong> clientsCompleted, List<ulong> clientsTimedOut)
+    {
+        StartCountdown();
     }
 
     private void StartCountdown()
@@ -94,7 +103,10 @@ public class TimerScript : NetworkBehaviour
 
     private string FormatTime(float time)
     {
-        return "";
+        int leftSide = Mathf.FloorToInt(time / 60);
+        int rightSide = Mathf.FloorToInt(time % 60);
+
+        return (leftSide.ToString("D2") + ":" + rightSide.ToString("D2"));
     }
 
     [Rpc(SendTo.Everyone)]
