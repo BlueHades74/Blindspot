@@ -2,21 +2,23 @@ using UnityEngine;
 using Unity.Netcode;
 using UnityEngine.InputSystem;
 using System.Collections;
+using Unity.Cinemachine;
 
 public class PlayerState : NetworkBehaviour
 {
     public NetworkVariable<bool> IsZombie = new NetworkVariable<bool>(false);
 
-    [SerializeField] private int maxHealth = 10;
-    private int currentHealth;
+    [SerializeField] private float maxHealth = 100;
+    private float currentHealth;
 
     [Header("Player Prefab Objects")]
+    [SerializeField] private GameObject visuals;
     [SerializeField] private Material zombieMat;
     [SerializeField] private GameObject gun;
     [SerializeField] private GameObject flashlight;
     [SerializeField] private GameObject sword;
+    [SerializeField] private CinemachineCamera cam;
 
-    [SerializeField] private Transform[] spawnPoints;
     [SerializeField] private int deathTime = 0;
 
     private CharacterController controller;
@@ -26,10 +28,12 @@ public class PlayerState : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
         controller = GetComponent<CharacterController>();
-        renderer = GetComponent<Renderer>();
+        renderer = transform.GetChild(0).GetChild(0).GetComponent<Renderer>();
         playerInput = GetComponent<PlayerInput>();
 
         IsZombie.OnValueChanged += OnTeamChanged;
+
+        if (IsOwner) cam.Priority = 2;
 
         if (IsServer) currentHealth = maxHealth;
     }
@@ -39,7 +43,7 @@ public class PlayerState : NetworkBehaviour
         IsZombie.OnValueChanged -= OnTeamChanged;
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(float damage)
     {
         if (!IsServer) return;
 
@@ -53,6 +57,7 @@ public class PlayerState : NetworkBehaviour
         IsZombie.Value = true;
         
         // I need to disable the player visuals to show the death
+        //PlayerInvisClientRpc(true);
         // maybe add a blood splatter effect or something
         currentHealth = maxHealth;
         StartCoroutine(DeathTimer());
@@ -73,11 +78,6 @@ public class PlayerState : NetworkBehaviour
         playerInput.SwitchCurrentActionMap("Swing Sword");
     }
 
-    private Vector3 GetSpawnPoint()
-    {
-        return spawnPoints[Random.Range(0, spawnPoints.Length)].position;
-    }
-
     [ClientRpc]
     private void RespawnClientRpc(Vector3 spawnPos)
     {
@@ -88,11 +88,18 @@ public class PlayerState : NetworkBehaviour
         controller.enabled = true;
     }
 
+    [ClientRpc]
+    private void PlayerInvisClientRpc(bool makeInvis)
+    {
+        visuals.SetActive(makeInvis);
+    }
+
     private IEnumerator DeathTimer()
     {
         // I want to use the 3rd person camera for a bit before respawn but idk
         yield return new WaitForSeconds(deathTime);
 
-        RespawnClientRpc(GetSpawnPoint());
+        RespawnClientRpc(MapSpawnManager.Instance.GetSpawn(IsZombie.Value).position);
+        //PlayerInvisClientRpc(false);
     }
 }

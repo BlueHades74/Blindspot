@@ -4,6 +4,10 @@ using UnityEngine;
 public class BulletMovement : NetworkBehaviour
 {
     [SerializeField] private float speed = 20f;
+    [SerializeField] private float damage = 20;
+
+    // maybe use this for spawning particle effects on hits or something
+    public static event System.Action OnBulletCollision;
 
     private void Update()
     {
@@ -16,7 +20,7 @@ public class BulletMovement : NetworkBehaviour
 
         if (other.gameObject.CompareTag("Player") || other.gameObject.CompareTag("Z Player"))
         {
-            // call event
+            other.gameObject.GetComponent<PlayerState>().TakeDamage(damage);
         }
 
         if (NetworkObject != null && NetworkObject.IsSpawned)

@@ -1064,7 +1064,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3571499010981325180}
+  m_Father: {fileID: 7599584151154057154}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &5719403474765367014
 MeshFilter:
@@ -1511,6 +1511,40 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &3181231352528246293
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7599584151154057154}
+  m_Layer: 0
+  m_Name: Visuals
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7599584151154057154
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3181231352528246293}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3194125208821528603}
+  - {fileID: 1507338772249300003}
+  - {fileID: 8277324273832493688}
+  m_Father: {fileID: 3571499010981325180}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3625820570571431408
 GameObject:
   m_ObjectHideFlags: 0
@@ -1535,14 +1569,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3625820570571431408}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.4, z: 0.329}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.39999998, z: 0.329}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8190006561593889617}
   - {fileID: 1769849485029543998}
-  m_Father: {fileID: 3571499010981325180}
+  m_Father: {fileID: 7599584151154057154}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3637994187286860434
 GameObject:
@@ -1674,9 +1708,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
-  - {fileID: 3194125208821528603}
-  - {fileID: 1507338772249300003}
-  - {fileID: 8277324273832493688}
+  - {fileID: 7599584151154057154}
   - {fileID: 3263664227666729044}
   - {fileID: 8241877673479298049}
   m_Father: {fileID: 0}
@@ -1939,10 +1971,13 @@ MonoBehaviour:
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 0
   maxHealth: 10
+  visuals: {fileID: 3181231352528246293}
   zombieMat: {fileID: 2100000, guid: 2363ec1a7f6919341bc02338e52dc4cb, type: 2}
   gun: {fileID: 7350971373423909515}
   flashlight: {fileID: 5776679966508761752}
   sword: {fileID: 1218041631183304229}
+  cam: {fileID: 9202381473436620335}
+  deathTime: 3
 --- !u!114 &8577172787790141058
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2072,6 +2107,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   bulletPrefab: {fileID: 3584506235833321038, guid: 2ab1edb4d1988a94a9aee85b8beee98e, type: 3}
   firePoint: {fileID: 830569095052347329}
+  shootDelay: 0.75
 --- !u!1 &3771847187372414392
 GameObject:
   m_ObjectHideFlags: 0
@@ -3362,7 +3398,7 @@ Transform:
   - {fileID: 7665287099349291869}
   - {fileID: 8454420870225678040}
   - {fileID: 1351171492440099403}
-  m_Father: {fileID: 3571499010981325180}
+  m_Father: {fileID: 7599584151154057154}
   m_LocalEulerAnglesHint: {x: 0.02, y: 0, z: 0}
 --- !u!114 &1070619547094400845
 MonoBehaviour:
