@@ -1,6 +1,7 @@
 using Unity.Netcode;
 using UnityEngine;
 
+[System.Serializable]
 public class PlayerData
 {
     private string username;
