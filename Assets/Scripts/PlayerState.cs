@@ -24,12 +24,14 @@ public class PlayerState : NetworkBehaviour
     private CharacterController controller;
     private Renderer renderer;
     private PlayerInput playerInput;
+    private Animator animator;
 
     public override void OnNetworkSpawn()
     {
         controller = GetComponent<CharacterController>();
         renderer = transform.GetChild(0).GetChild(0).GetComponent<Renderer>();
         playerInput = GetComponent<PlayerInput>();
+        animator = GetComponent<Animator>();
 
         IsZombie.OnValueChanged += OnTeamChanged;
 
@@ -75,7 +77,11 @@ public class PlayerState : NetworkBehaviour
         gun.SetActive(false);
         flashlight.SetActive(false);
         sword.SetActive(true);
+        if (!IsOwner) return;
         playerInput.SwitchCurrentActionMap("Swing Sword");
+        animator.Rebind();
+
+        Debug.Log($"Current action map: {playerInput.currentActionMap}");
     }
 
     [ClientRpc]
