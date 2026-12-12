@@ -122,6 +122,7 @@ public class PlayerDataHandler : NetworkBehaviour
 
         GameObject character = Instantiate(playerPrefab);
         character.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId, true);
+        character.GetComponent<ControlUsername>().SetName(dataStorage[clientId].ReturnName());
         Debug.Log("SPAWN");
     }
 
