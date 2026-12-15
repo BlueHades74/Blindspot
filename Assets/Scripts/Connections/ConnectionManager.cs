@@ -175,4 +175,9 @@ public class ConnectionManager : MonoBehaviour
     {
         userInterfaceReader = UI;
     }
+
+    public void MoveUIToRoom()
+    {
+        AnnounceConnection?.Invoke(joinCode);
+    }
 }
