@@ -6,6 +6,8 @@ using Unity.Cinemachine;
 
 public class PlayerState : NetworkBehaviour
 {
+    public static System.Action DiedAsUninfected;
+
     public NetworkVariable<bool> IsZombie = new NetworkVariable<bool>(false);
 
     [SerializeField] private float maxHealth = 100;
@@ -51,7 +53,11 @@ public class PlayerState : NetworkBehaviour
 
         currentHealth -= damage;
 
-        if (currentHealth <= 0) HandleDeath();
+        if (currentHealth <= 0)
+        {
+            if (!IsZombie.Value) DiedAsUninfected?.Invoke();
+            HandleDeath();
+        }
     }
 
     private void HandleDeath()

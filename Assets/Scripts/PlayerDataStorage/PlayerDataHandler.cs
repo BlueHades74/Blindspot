@@ -10,12 +10,15 @@ public class PlayerDataHandler : NetworkBehaviour
     public static event System.Action<ulong, PlayerData> AnnouncePlayerEntry;
     public static event System.Action<ulong> AnnouncePlayerLeave;
     public static event System.Action AnnouncePlayersSpawned;
+    public static event System.Action<int> AnnounceLoadedPlayerCount;
 
     [SerializeField] private GameObject playerPrefab;
 
     private Dictionary<ulong, PlayerData> dataStorage = new Dictionary<ulong, PlayerData>();
 
     private GameObject userInterfaceReader;
+
+    private bool changeUI;
 
     private void Awake()
     {
@@ -33,11 +36,15 @@ public class PlayerDataHandler : NetworkBehaviour
     private void OnEnable()
     {
         UIReader.AnnounceExistence += GetUI;
+        VictoryTracker.AnnounceUninfectedWin += MatchEnded;
+        VictoryTracker.AnnounceInfectedWin += MatchEnded;
     }
 
     private void OnDisable()
     {
         UIReader.AnnounceExistence -= GetUI;
+        VictoryTracker.AnnounceUninfectedWin -= MatchEnded;
+        VictoryTracker.AnnounceInfectedWin -= MatchEnded;
     }
 
     public override void OnNetworkSpawn()
@@ -92,6 +99,13 @@ public class PlayerDataHandler : NetworkBehaviour
     private void GetUI(GameObject UI)
     {
         userInterfaceReader = UI;
+
+        if (changeUI)
+        {
+            changeUI = false;
+            ConnectionManager.singletonInstance.MoveUIToRoom();
+            if (IsClient) ImportDictionaryRpc();
+        }
     }
 
     public void JumpToBrianScene()
@@ -103,17 +117,25 @@ public class PlayerDataHandler : NetworkBehaviour
 
     private void LoadSceneDetails(string sceneName, LoadSceneMode loadSceneMode, List<ulong> clientsCompleted, List<ulong> clientsTimedOut)
     {
-        if (sceneName != "BrianRoomCopy") return;
-
-        Debug.Log("IN WORK ROOM");
-
-        Debug.Log(clientsCompleted.Count);
-
-        foreach (ulong clientId in clientsCompleted)
+        if (sceneName == "BrianRoomCopy")
         {
-            SpawnMatchPlayer(clientId);
+
+            Debug.Log("IN WORK ROOM");
+
+            Debug.Log(clientsCompleted.Count);
+
+            AnnounceLoadedPlayerCount?.Invoke(clientsCompleted.Count);
+
+            foreach (ulong clientId in clientsCompleted)
+            {
+                SpawnMatchPlayer(clientId);
+            }
+            AnnouncePlayersSpawned?.Invoke();
         }
-        AnnouncePlayersSpawned.Invoke();
+        else
+        {
+            QueueUIChangeRpc();
+        }
     }
 
     private void SpawnMatchPlayer(ulong clientId)
@@ -124,6 +146,19 @@ public class PlayerDataHandler : NetworkBehaviour
         character.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId, true);
         character.GetComponent<ControlUsername>().SetName(dataStorage[clientId].ReturnName());
         Debug.Log("SPAWN");
+    }
+
+    private void MatchEnded()
+    {
+        if (!IsServer) return;
+        StartCoroutine(WaitBeforeSwitchingScenes());
+    }
+
+    private System.Collections.IEnumerator WaitBeforeSwitchingScenes()
+    {
+        yield return new WaitForSeconds(5);
+
+        NetworkManager.Singleton.SceneManager.LoadScene("TestLobby", LoadSceneMode.Single);
     }
 
     //RPCs 
@@ -160,11 +195,17 @@ public class PlayerDataHandler : NetworkBehaviour
     }
 
     [Rpc(SendTo.Everyone)]
-    private void NewPlayerJoinRpc(ulong id,string data, RpcParams rpcParams = default)
+    private void NewPlayerJoinRpc(ulong id, string data, RpcParams rpcParams = default)
     {
         var dataCopy = new PlayerData(data);
 
         AnnouncePlayerEntry?.Invoke(id, dataCopy);
+    }
+
+    [Rpc(SendTo.Everyone)]
+    private void QueueUIChangeRpc()
+    {
+        changeUI = true;
     }
 
     [Rpc(SendTo.SpecifiedInParams)]
