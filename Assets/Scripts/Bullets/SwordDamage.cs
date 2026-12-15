@@ -1,16 +1,18 @@
 using UnityEngine;
+using Unity.Netcode;
 
-public class SwordDamage : MonoBehaviour
+public class SwordDamage : NetworkBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] private float damage = 20;
 
-    // Update is called once per frame
-    void Update()
+    private void OnTriggerEnter(Collider other)
     {
-        
+        if (!IsServer) return;
+
+        if (other.gameObject.CompareTag("Player"))
+        {
+            other.gameObject.GetComponent<Movement>().ZombieMoveSpeed();
+            other.gameObject.GetComponent<PlayerState>().TakeDamage(damage);
+        }
     }
 }
