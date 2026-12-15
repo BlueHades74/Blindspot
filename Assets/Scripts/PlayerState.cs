@@ -19,6 +19,7 @@ public class PlayerState : NetworkBehaviour
     [SerializeField] private GameObject gun;
     [SerializeField] private GameObject flashlight;
     [SerializeField] private GameObject sword;
+    [SerializeField] private GameObject zombieVisionLight;
     [SerializeField] private CinemachineCamera cam;
 
     [SerializeField] private int deathTime = 0;
@@ -57,6 +58,7 @@ public class PlayerState : NetworkBehaviour
         {
             if (!IsZombie.Value) DiedAsUninfected?.Invoke();
             HandleDeath();
+            gameObject.tag = "Z Player";
         }
     }
 
@@ -84,6 +86,7 @@ public class PlayerState : NetworkBehaviour
         flashlight.SetActive(false);
         sword.SetActive(true);
         if (!IsOwner) return;
+        zombieVisionLight.SetActive(true);
         playerInput.SwitchCurrentActionMap("Swing Sword");
         animator.Rebind();
 
