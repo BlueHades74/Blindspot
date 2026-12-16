@@ -5,39 +5,37 @@ using UnityEngine.InputSystem;
 public class TurnOnOffFlashlight : NetworkBehaviour
 {
     [SerializeField] GameObject light;
-    private NetworkVariable<bool> lightOn = new NetworkVariable<bool>(true);
+    private NetworkVariable<bool> lightOn = new NetworkVariable<bool>(true, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+
+    public override void OnNetworkSpawn()
+    {
+        lightOn.OnValueChanged += OnFlashlightChanged;
+
+        UpdateFlashlight(lightOn.Value);
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        lightOn.OnValueChanged -= OnFlashlightChanged;
+    }
 
     public void OnToggleFlashlight(InputAction.CallbackContext context)
     {
         if (!IsOwner) return;
 
-        if (context.performed && lightOn.Value)
+        if (context.performed)
         {
-            ToggleFlashlightServerRpc(true);
-            light.SetActive(false);
-        }
-        else if (context.performed)
-        {
-            ToggleFlashlightServerRpc(false);
-            light.SetActive(true);
+            lightOn.Value = !lightOn.Value;
         }
     }
 
-
-    // I think the serverRpc should be calling a function for the clients to
-    //call that turns off the flashlight
-    [ServerRpc]
-    private void ToggleFlashlightServerRpc(bool alreadyOn)
+    private void OnFlashlightChanged(bool previousValue, bool newValue)
     {
-        if (alreadyOn)
-        {
-            light.SetActive(false);
-            lightOn.Value = false;
-        }
-        else
-        {
-            light.SetActive(true);
-            lightOn.Value = true;
-        }
+        UpdateFlashlight(newValue);
+    }
+
+    private void UpdateFlashlight(bool isOn)
+    {
+        light.SetActive(isOn);
     }
 }
