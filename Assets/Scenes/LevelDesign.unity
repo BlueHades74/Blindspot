@@ -842,7 +842,7 @@ GameObject:
   - component: {fileID: 48740996}
   m_Layer: 0
   m_Name: Cube (31)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1377,7 +1377,7 @@ GameObject:
   - component: {fileID: 81452621}
   m_Layer: 0
   m_Name: Cube (17)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2717,7 +2717,7 @@ GameObject:
   - component: {fileID: 175194309}
   m_Layer: 0
   m_Name: Cube (9)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4092,7 +4092,7 @@ GameObject:
   - component: {fileID: 185437367}
   m_Layer: 0
   m_Name: Cube (30)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5161,7 +5161,7 @@ GameObject:
   - component: {fileID: 263120009}
   m_Layer: 0
   m_Name: Cube (25)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7159,7 +7159,7 @@ GameObject:
   - component: {fileID: 338450300}
   m_Layer: 0
   m_Name: TheWall (3)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7515,7 +7515,7 @@ GameObject:
   - component: {fileID: 340091126}
   m_Layer: 0
   m_Name: Cube (26)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8712,7 +8712,7 @@ GameObject:
   - component: {fileID: 351139009}
   m_Layer: 0
   m_Name: Cube (19)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -10757,7 +10757,7 @@ GameObject:
   - component: {fileID: 506161511}
   m_Layer: 0
   m_Name: Cube (29)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -12038,7 +12038,7 @@ GameObject:
   - component: {fileID: 541142430}
   m_Layer: 0
   m_Name: WallsTopFloors
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -12082,7 +12082,7 @@ GameObject:
   - component: {fileID: 558383211}
   m_Layer: 0
   m_Name: Cube (15)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -13755,7 +13755,7 @@ GameObject:
   - component: {fileID: 578993033}
   m_Layer: 0
   m_Name: Cube (27)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -15659,7 +15659,7 @@ GameObject:
   - component: {fileID: 633688385}
   m_Layer: 0
   m_Name: TheContainer
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -15700,7 +15700,7 @@ GameObject:
   - component: {fileID: 659331372}
   m_Layer: 0
   m_Name: Cube (30)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -17195,7 +17195,7 @@ GameObject:
   - component: {fileID: 679760537}
   m_Layer: 0
   m_Name: TheWall (2)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -18849,7 +18849,7 @@ GameObject:
   - component: {fileID: 849010407}
   m_Layer: 0
   m_Name: Cube
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -19686,7 +19686,7 @@ GameObject:
   - component: {fileID: 853998022}
   m_Layer: 0
   m_Name: TheWall (1)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -20244,6 +20244,10 @@ PrefabInstance:
       propertyPath: managedReferences[1190853795652829187].m_StepsCount
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 1546665707646212132, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 1774362492223320217, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 64.96
@@ -20288,6 +20292,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 2122867892}
+    - target: {fileID: 2569046532740351809, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 3306608474619705470, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
       propertyPath: m_LocalPosition.z
       value: 2.4950027
@@ -20304,6 +20312,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StairsStraight (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 5695349428339763898, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 6334054281920928620, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -20312,6 +20324,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 671972744}
+    - target: {fileID: 6906205854980519494, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 7054363817649134840, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -88214,7 +88230,7 @@ GameObject:
   - component: {fileID: 894063623}
   m_Layer: 0
   m_Name: Cube (2)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -89976,7 +89992,7 @@ GameObject:
   - component: {fileID: 944885159}
   m_Layer: 0
   m_Name: Cube (25)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -91265,6 +91281,10 @@ PrefabInstance:
     - target: {fileID: 191001271264007119, guid: fd52dc40fdd6fa14b9e2299c72d817a5, type: 3}
       propertyPath: m_LocalPosition.z
       value: -1.4700013
+      objectReference: {fileID: 0}
+    - target: {fileID: 629401467080298789, guid: fd52dc40fdd6fa14b9e2299c72d817a5, type: 3}
+      propertyPath: m_TagString
+      value: Ground
       objectReference: {fileID: 0}
     - target: {fileID: 1409384793133106085, guid: fd52dc40fdd6fa14b9e2299c72d817a5, type: 3}
       propertyPath: m_Mesh
@@ -109454,6 +109474,10 @@ PrefabInstance:
       propertyPath: m_VersionIndex
       value: 820
       objectReference: {fileID: 0}
+    - target: {fileID: 4202389876934026518, guid: fd52dc40fdd6fa14b9e2299c72d817a5, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 4882038923448226066, guid: fd52dc40fdd6fa14b9e2299c72d817a5, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -109461,6 +109485,10 @@ PrefabInstance:
     - target: {fileID: 4882038923448226066, guid: fd52dc40fdd6fa14b9e2299c72d817a5, type: 3}
       propertyPath: m_VersionIndex
       value: 668
+      objectReference: {fileID: 0}
+    - target: {fileID: 5161212193035988090, guid: fd52dc40fdd6fa14b9e2299c72d817a5, type: 3}
+      propertyPath: m_TagString
+      value: Ground
       objectReference: {fileID: 0}
     - target: {fileID: 5326806996830437104, guid: fd52dc40fdd6fa14b9e2299c72d817a5, type: 3}
       propertyPath: m_UnmodifiedMeshVersion
@@ -127602,6 +127630,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Stairs U/D (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 8298731371283789139, guid: fd52dc40fdd6fa14b9e2299c72d817a5, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 8329664585938666816, guid: fd52dc40fdd6fa14b9e2299c72d817a5, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -127818,7 +127850,7 @@ GameObject:
   - component: {fileID: 1062181578}
   m_Layer: 0
   m_Name: Cube (10)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -130215,7 +130247,7 @@ GameObject:
   - component: {fileID: 1076851056}
   m_Layer: 0
   m_Name: Cube (6)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -131830,7 +131862,7 @@ GameObject:
   - component: {fileID: 1100622690}
   m_Layer: 0
   m_Name: Cube (16)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -132702,7 +132734,7 @@ GameObject:
   - component: {fileID: 1123554617}
   m_Layer: 0
   m_Name: Cube (8)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -133059,7 +133091,7 @@ GameObject:
   - component: {fileID: 1128513281}
   m_Layer: 0
   m_Name: Cube (18)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -133722,7 +133754,7 @@ GameObject:
   - component: {fileID: 1158739040}
   m_Layer: 0
   m_Name: Cube (24)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -134192,7 +134224,7 @@ GameObject:
   - component: {fileID: 1199111801}
   m_Layer: 0
   m_Name: Cube (21)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -135873,6 +135905,10 @@ PrefabInstance:
       propertyPath: managedReferences[1190853795652829187].m_StepsCount
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 1546665707646212132, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 1774362492223320217, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 57.9
@@ -135917,6 +135953,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 237061054}
+    - target: {fileID: 2569046532740351809, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 4351447530305701187, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -135929,6 +135969,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StairsStraight (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 5695349428339763898, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 6334054281920928620, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -135937,6 +135981,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 519170438}
+    - target: {fileID: 6906205854980519494, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 7054363817649134840, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -172830,7 +172878,7 @@ GameObject:
   - component: {fileID: 1402937884}
   m_Layer: 0
   m_Name: TheWall
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -173186,7 +173234,7 @@ GameObject:
   - component: {fileID: 1403901414}
   m_Layer: 0
   m_Name: Cube (20)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -173578,6 +173626,10 @@ PrefabInstance:
       propertyPath: managedReferences[1190853795652829187].m_StepsCount
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 1546665707646212132, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 1774362492223320217, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 62.96
@@ -173622,6 +173674,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1633783323}
+    - target: {fileID: 2569046532740351809, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 3306608474619705470, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
       propertyPath: m_LocalPosition.z
       value: 2.4950027
@@ -173638,6 +173694,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StairsStraight (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 5695349428339763898, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 6334054281920928620, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -173646,6 +173706,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 583227126}
+    - target: {fileID: 6906205854980519494, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 7054363817649134840, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -209912,7 +209976,7 @@ GameObject:
   - component: {fileID: 1421222130}
   m_Layer: 0
   m_Name: Cube (26)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -210989,7 +211053,7 @@ GameObject:
   - component: {fileID: 1431796624}
   m_Layer: 0
   m_Name: Cube (1)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -212306,7 +212370,7 @@ GameObject:
   - component: {fileID: 1479739323}
   m_Layer: 0
   m_Name: Cube (31)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -213863,7 +213927,7 @@ GameObject:
   - component: {fileID: 1493323818}
   m_Layer: 0
   m_Name: Cube (13)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -215424,7 +215488,7 @@ GameObject:
   - component: {fileID: 1535464983}
   m_Layer: 0
   m_Name: Cube (22)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -215939,7 +216003,7 @@ GameObject:
   - component: {fileID: 1559358280}
   m_Layer: 0
   m_Name: MazeBottomFloor
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -216669,7 +216733,7 @@ GameObject:
   - component: {fileID: 1606044344}
   m_Layer: 0
   m_Name: Cube (12)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -217983,7 +218047,7 @@ GameObject:
   - component: {fileID: 1631663899}
   m_Layer: 0
   m_Name: Cube (5)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -220109,7 +220173,7 @@ GameObject:
   - component: {fileID: 1648861373}
   m_Layer: 0
   m_Name: Cube (32)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -221246,7 +221310,7 @@ GameObject:
   - component: {fileID: 1656536751}
   m_Layer: 0
   m_Name: Floor2_R
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -224456,7 +224520,7 @@ GameObject:
   - component: {fileID: 1730645588}
   m_Layer: 0
   m_Name: Cube (28)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -225533,7 +225597,7 @@ GameObject:
   - component: {fileID: 1741460335}
   m_Layer: 0
   m_Name: Cube (27)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -226308,7 +226372,7 @@ GameObject:
   - component: {fileID: 1758966326}
   m_Layer: 0
   m_Name: Cube (33)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -226665,7 +226729,7 @@ GameObject:
   - component: {fileID: 1771680002}
   m_Layer: 0
   m_Name: Floor2_L
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -230763,7 +230827,7 @@ GameObject:
   - component: {fileID: 1822176358}
   m_Layer: 0
   m_Name: Cube (7)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -232525,7 +232589,7 @@ GameObject:
   - component: {fileID: 1859410341}
   m_Layer: 0
   m_Name: Cube (4)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -234042,7 +234106,7 @@ GameObject:
   - component: {fileID: 1936083796}
   m_Layer: 0
   m_Name: Cube (11)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -234639,7 +234703,7 @@ GameObject:
   - component: {fileID: 1940761425}
   m_Layer: 0
   m_Name: Cube (3)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -235366,7 +235430,7 @@ GameObject:
   - component: {fileID: 2013845099}
   m_Layer: 0
   m_Name: TheBase
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -236078,7 +236142,7 @@ GameObject:
   - component: {fileID: 2098103938}
   m_Layer: 0
   m_Name: Cube (14)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -237031,7 +237095,7 @@ GameObject:
   - component: {fileID: 2120861148}
   m_Layer: 0
   m_Name: Cube (23)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -238228,7 +238292,7 @@ GameObject:
   - component: {fileID: 2121076444}
   m_Layer: 0
   m_Name: Cube (23)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -240029,6 +240093,10 @@ PrefabInstance:
       propertyPath: managedReferences[1190853795652829187].m_StepsCount
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 1546665707646212132, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 1774362492223320217, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 55.9
@@ -240073,6 +240141,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1571009247}
+    - target: {fileID: 2569046532740351809, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 4351447530305701187, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -240085,6 +240157,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StairsStraight
       objectReference: {fileID: 0}
+    - target: {fileID: 5695349428339763898, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 6334054281920928620, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -240093,6 +240169,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1276108545}
+    - target: {fileID: 6906205854980519494, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 7054363817649134840, guid: 0a9d6212fe5558b48a7f45bed1131f6d, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -276355,6 +276435,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -1.4699993
       objectReference: {fileID: 0}
+    - target: {fileID: 629401467080298789, guid: fd52dc40fdd6fa14b9e2299c72d817a5, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 1409384793133106085, guid: fd52dc40fdd6fa14b9e2299c72d817a5, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -294531,6 +294615,10 @@ PrefabInstance:
       propertyPath: m_VersionIndex
       value: 820
       objectReference: {fileID: 0}
+    - target: {fileID: 4202389876934026518, guid: fd52dc40fdd6fa14b9e2299c72d817a5, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 4882038923448226066, guid: fd52dc40fdd6fa14b9e2299c72d817a5, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -294538,6 +294626,10 @@ PrefabInstance:
     - target: {fileID: 4882038923448226066, guid: fd52dc40fdd6fa14b9e2299c72d817a5, type: 3}
       propertyPath: m_VersionIndex
       value: 668
+      objectReference: {fileID: 0}
+    - target: {fileID: 5161212193035988090, guid: fd52dc40fdd6fa14b9e2299c72d817a5, type: 3}
+      propertyPath: m_TagString
+      value: Ground
       objectReference: {fileID: 0}
     - target: {fileID: 5326806996830437104, guid: fd52dc40fdd6fa14b9e2299c72d817a5, type: 3}
       propertyPath: m_UnmodifiedMeshVersion
@@ -312663,6 +312755,14 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1006807881}
+    - target: {fileID: 7544924722705540255, guid: fd52dc40fdd6fa14b9e2299c72d817a5, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
+    - target: {fileID: 7552063383916705460, guid: fd52dc40fdd6fa14b9e2299c72d817a5, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 7824418317736300905, guid: fd52dc40fdd6fa14b9e2299c72d817a5, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.31
@@ -312678,6 +312778,10 @@ PrefabInstance:
     - target: {fileID: 8298731371283789139, guid: fd52dc40fdd6fa14b9e2299c72d817a5, type: 3}
       propertyPath: m_Name
       value: Stairs U/D
+      objectReference: {fileID: 0}
+    - target: {fileID: 8298731371283789139, guid: fd52dc40fdd6fa14b9e2299c72d817a5, type: 3}
+      propertyPath: m_TagString
+      value: Ground
       objectReference: {fileID: 0}
     - target: {fileID: 8329664585938666816, guid: fd52dc40fdd6fa14b9e2299c72d817a5, type: 3}
       propertyPath: m_Mesh
@@ -312729,6 +312833,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Stairs D_U
       objectReference: {fileID: 0}
+    - target: {fileID: 1938132611637240405, guid: 572bdf0ff7166ed46972c032d2d82ba8, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 1953841599843926178, guid: 572bdf0ff7166ed46972c032d2d82ba8, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -312745,6 +312853,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1372458854}
+    - target: {fileID: 3261479225495982779, guid: 572bdf0ff7166ed46972c032d2d82ba8, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 3493802796601717599, guid: 572bdf0ff7166ed46972c032d2d82ba8, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -312757,6 +312869,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 160946861}
+    - target: {fileID: 3781026266791276646, guid: 572bdf0ff7166ed46972c032d2d82ba8, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 3928968427689926448, guid: 572bdf0ff7166ed46972c032d2d82ba8, type: 3}
       propertyPath: m_LocalPosition.x
       value: 92.16
@@ -349045,6 +349161,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -1.4699993
       objectReference: {fileID: 0}
+    - target: {fileID: 5688319991632255475, guid: 572bdf0ff7166ed46972c032d2d82ba8, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 6621666206569448431, guid: 572bdf0ff7166ed46972c032d2d82ba8, type: 3}
       propertyPath: m_UnmodifiedMeshVersion
       value: 45
@@ -349053,6 +349173,10 @@ PrefabInstance:
       propertyPath: managedReferences[1190853761787756725].m_StepsCount
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 6770656519119391642, guid: 572bdf0ff7166ed46972c032d2d82ba8, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 8549196831284852460, guid: 572bdf0ff7166ed46972c032d2d82ba8, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -349060,6 +349184,10 @@ PrefabInstance:
     - target: {fileID: 8959145554507619215, guid: 572bdf0ff7166ed46972c032d2d82ba8, type: 3}
       propertyPath: m_LocalPosition.z
       value: -1.4699993
+      objectReference: {fileID: 0}
+    - target: {fileID: 9034701426703187412, guid: 572bdf0ff7166ed46972c032d2d82ba8, type: 3}
+      propertyPath: m_TagString
+      value: Ground
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

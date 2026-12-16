@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Bullet
   - Z Player
+  - Ground
   layers:
   - Default
   - TransparentFX
