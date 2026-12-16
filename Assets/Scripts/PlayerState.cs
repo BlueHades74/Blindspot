@@ -39,6 +39,8 @@ public class PlayerState : NetworkBehaviour
 
         IsZombie.OnValueChanged += OnTeamChanged;
 
+        if (IsZombie.Value) SwapToInfected();
+
         if (IsOwner) cam.Priority = 2;
         //if (IsOwner) sword.GetComponent<SwordDamage>().SetOriginator(NetworkManager.Singleton.LocalClientId);
 

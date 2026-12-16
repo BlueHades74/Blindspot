@@ -133,10 +133,21 @@ public class PlayerDataHandler : NetworkBehaviour
 
             AnnounceLoadedPlayerCount?.Invoke(clientsCompleted.Count);
 
+            List<ulong> infectedPlayers = new List<ulong>(clientsCompleted);
+
+            for (int i = 0; i < 2; i++)
+            {
+                int randomIndex = Random.Range(i, infectedPlayers.Count);
+
+                (infectedPlayers[i], infectedPlayers[randomIndex]) =
+                    (infectedPlayers[randomIndex], infectedPlayers[i]);
+            }
+
             foreach (ulong clientId in clientsCompleted)
             {
-                SpawnMatchPlayer(clientId);
+                SpawnMatchPlayer(clientId, infectedPlayers.IndexOf(clientId) < 2);
             }
+
             AnnouncePlayersSpawned?.Invoke();
         }
         else
@@ -147,14 +158,22 @@ public class PlayerDataHandler : NetworkBehaviour
         }
     }
 
-    private void SpawnMatchPlayer(ulong clientId)
+    private void SpawnMatchPlayer(ulong clientId, bool isZombie)
     {
         if (NetworkManager.Singleton.ConnectedClients[clientId].PlayerObject != null) return;
 
-        GameObject character = Instantiate(playerPrefab);
+        Transform spawn = MapSpawnManager.Instance.GetSpawn(isZombie);
+
+        GameObject character = Instantiate(playerPrefab, spawn.position, spawn.rotation);
+        character.GetComponent<PlayerState>().IsZombie.Value = isZombie;
         character.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId, true);
         character.GetComponent<ControlUsername>().SetName(dataStorage[clientId].ReturnName());
         character.GetComponent<PlayerState>().AttachIDToSword(clientId);
+
+        if (character.GetComponent<PlayerState>().IsZombie.Value)
+        {
+            character.GetComponent<Movement>().ZombieMoveSpeed();
+        }
         Debug.Log("SPAWN");
     }
 
