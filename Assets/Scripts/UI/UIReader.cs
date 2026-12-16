@@ -30,6 +30,11 @@ public class UIReader : MonoBehaviour
     [Header("Prefabs")]
     [SerializeField] private GameObject statlinePrefab;
 
+    [Header("----------------------------------------------------")]
+
+    [Header("MainMenu")]
+    [SerializeField] private GameObject mainMenuParent;
+
     private void OnEnable()
     {
         usernameInputField.onValueChanged.AddListener(InputFieldsUpdated);
@@ -37,7 +42,7 @@ public class UIReader : MonoBehaviour
 
         ConnectionManager.AnnounceMessage += AcceptMessage;
         ConnectionManager.AnnounceConnection += SwitchToRoom;
-        ConnectionManager.AnnounceDisconnection += SwitchToUsername;
+        ConnectionManager.AnnounceDisconnection += SwitchToMainMenu;
 
         PlayerDataHandler.AnnouncePlayerEntry += AddStatline;
     }
@@ -49,7 +54,7 @@ public class UIReader : MonoBehaviour
 
         ConnectionManager.AnnounceMessage -= AcceptMessage;
         ConnectionManager.AnnounceConnection -= SwitchToRoom;
-        ConnectionManager.AnnounceDisconnection -= SwitchToUsername;
+        ConnectionManager.AnnounceDisconnection -= SwitchToMainMenu;
 
         PlayerDataHandler.AnnouncePlayerEntry -= AddStatline;
     }
@@ -108,6 +113,17 @@ public class UIReader : MonoBehaviour
     private void SwitchToUsername()
     {
         userScreenParent.SetActive(true);
+        playerListParent.SetActive(false);
+
+        for (int i = 0; i < statlineContainer.transform.childCount; i++)
+        {
+            Destroy(statlineContainer.transform.GetChild(0).gameObject);
+        }
+    }
+
+    private void SwitchToMainMenu()
+    {
+        mainMenuParent.SetActive(true);
         playerListParent.SetActive(false);
 
         for (int i = 0; i < statlineContainer.transform.childCount; i++)
