@@ -40,6 +40,7 @@ public class PlayerState : NetworkBehaviour
         IsZombie.OnValueChanged += OnTeamChanged;
 
         if (IsOwner) cam.Priority = 2;
+        //if (IsOwner) sword.GetComponent<SwordDamage>().SetOriginator(NetworkManager.Singleton.LocalClientId);
 
         if (IsServer) currentHealth = maxHealth;
     }
@@ -108,6 +109,11 @@ public class PlayerState : NetworkBehaviour
         animator.Rebind();
 
         Debug.Log($"Current action map: {playerInput.currentActionMap}");
+    }
+
+    public void AttachIDToSword(ulong clientid)
+    {
+        sword.GetComponent<SwordDamage>().SetOriginator(clientid);
     }
 
     [ClientRpc]
