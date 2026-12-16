@@ -20,16 +20,17 @@ public class PlayerBulletMovement : NetworkBehaviour
 
         if (context.started)
         {
-            ShootBulletServerRpc(firePoint.position, firePoint.rotation);
+            ShootBulletServerRpc(firePoint.position, firePoint.rotation, NetworkManager.Singleton.LocalClientId);
             canShoot = false;
             StartCoroutine(WaitToFire());
         }
     }
 
     [ServerRpc]
-    private void ShootBulletServerRpc(Vector3 spawnPos, Quaternion spawnRot)
+    private void ShootBulletServerRpc(Vector3 spawnPos, Quaternion spawnRot, ulong clientId)
     {
         GameObject bullet = Instantiate(bulletPrefab, spawnPos, spawnRot);
+        bullet.GetComponent<BulletMovement>().SetOriginator(clientId);
         bullet.GetComponent<NetworkObject>().Spawn(true);
     }
 

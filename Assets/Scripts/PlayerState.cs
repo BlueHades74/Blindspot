@@ -7,6 +7,7 @@ using Unity.Cinemachine;
 public class PlayerState : NetworkBehaviour
 {
     public static System.Action DiedAsUninfected;
+    public static System.Action<ulong> playerResponsible;
 
     public NetworkVariable<bool> IsZombie = new NetworkVariable<bool>(false);
 
@@ -56,6 +57,22 @@ public class PlayerState : NetworkBehaviour
 
         if (currentHealth <= 0)
         {
+            if (!IsZombie.Value) DiedAsUninfected?.Invoke();
+            HandleDeath();
+            gameObject.tag = "Z Player";
+        }
+    }
+
+    public void TakeDamage(float damage, ulong responsible)
+    {
+        if (!IsServer) return;
+
+        currentHealth -= damage;
+
+        if (currentHealth <= 0)
+        {
+            Debug.Log("Responsible: " + responsible.ToString());
+            playerResponsible.Invoke(responsible);
             if (!IsZombie.Value) DiedAsUninfected?.Invoke();
             HandleDeath();
             gameObject.tag = "Z Player";

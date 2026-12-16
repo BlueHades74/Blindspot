@@ -44,6 +44,8 @@ public class PlayerDataHandler : NetworkBehaviour
         VictoryTracker.AnnounceInfectedWin += MatchEnded;
 
         CallMoveToGame.MoveToGame += JumpToBrianScene;
+
+        PlayerState.playerResponsible += RaiseKillStats;
     }
 
     private void OnDisable()
@@ -54,6 +56,8 @@ public class PlayerDataHandler : NetworkBehaviour
         VictoryTracker.AnnounceInfectedWin -= MatchEnded;
 
         CallMoveToGame.MoveToGame -= JumpToBrianScene;
+
+        PlayerState.playerResponsible -= RaiseKillStats;
     }
 
     public override void OnNetworkSpawn()
@@ -167,6 +171,28 @@ public class PlayerDataHandler : NetworkBehaviour
         if (IsServer) NetworkManager.Singleton.SceneManager.LoadScene("NetworklessLobby", LoadSceneMode.Single);
     }
 
+    private void RaiseKillStats(ulong playerToRaise)
+    {
+        Debug.Log("InTop");
+        if (!IsServer) return;
+        Debug.Log("Layer1");
+        if (!dataStorage.ContainsKey(playerToRaise)) return;
+        Debug.Log("Layer2");
+        if (!NetworkManager.Singleton.ConnectedClients.ContainsKey(playerToRaise)) return;
+        Debug.Log("Layer3");
+
+        bool isZombie = NetworkManager.Singleton.ConnectedClients[playerToRaise].PlayerObject.GetComponent<PlayerState>().IsZombie.Value;
+
+        if (isZombie)
+        {
+            dataStorage[playerToRaise].RaiseKillsAsInfected();
+        }
+        else
+        {
+            dataStorage[playerToRaise].RaiseKillsAsSurvivor();
+        }
+    }
+
     //RPCs 
     [Rpc(SendTo.Server)]
     private void GeneratePlayerDataRpc(string username, RpcParams rpcParams = default)
@@ -191,7 +217,7 @@ public class PlayerDataHandler : NetworkBehaviour
 
         foreach (ulong key in dataStorage.Keys)
         {
-            GenerateListRpc(key, dataStorage[key].ReturnName(), RpcTarget.Single(rpcParams.Receive.SenderClientId, RpcTargetUse.Temp));
+            GenerateListRpc(key, dataStorage[key].ReturnName(), dataStorage[key].ReturnGamesWon(), dataStorage[key].ReturnSKills(), dataStorage[key].ReturnIKills(), RpcTarget.Single(rpcParams.Receive.SenderClientId, RpcTargetUse.Temp));
         }
     }
 
@@ -217,9 +243,9 @@ public class PlayerDataHandler : NetworkBehaviour
     }
 
     [Rpc(SendTo.SpecifiedInParams)]
-    private void GenerateListRpc(ulong id, string data, RpcParams rpcParams = default)
+    private void GenerateListRpc(ulong id, string name, int stat1, int stat2, int stat3, RpcParams rpcParams = default)
     {
-        var dataCopy = new PlayerData(data);
+        var dataCopy = new PlayerData(name, stat1, stat2, stat3);
 
         AnnouncePlayerEntry?.Invoke(id, dataCopy);
     }
