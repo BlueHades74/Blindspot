@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterController))]
 public class Movement : NetworkBehaviour
 {
-    [SerializeField] private float moveSpeed = 5f;
+    private float moveSpeed = 4f;
     [SerializeField] private float gravity = -9.81f;
     [SerializeField] private CinemachineCamera playerCam;
 

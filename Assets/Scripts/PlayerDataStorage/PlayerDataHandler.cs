@@ -173,6 +173,7 @@ public class PlayerDataHandler : NetworkBehaviour
         if (character.GetComponent<PlayerState>().IsZombie.Value)
         {
             character.GetComponent<Movement>().ZombieMoveSpeed();
+            character.tag = "Z Player";
         }
         Debug.Log("SPAWN");
     }

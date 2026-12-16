@@ -12,9 +12,13 @@ public class PlayerBulletMovement : NetworkBehaviour
     [SerializeField] private float shootDelay = 1.5f;
     private bool canShoot = true;
 
+    private bool cursorLocked = false;
+
     public void OnShoot(InputAction.CallbackContext context)
     {
         if (!IsOwner) return;
+
+        if (!cursorLocked) Cursor.lockState = CursorLockMode.Locked;
 
         if (!canShoot) return;
 
