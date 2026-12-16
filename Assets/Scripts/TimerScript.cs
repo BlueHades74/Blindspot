@@ -42,7 +42,7 @@ public class TimerScript : NetworkBehaviour
 
         timeLeft = Mathf.Clamp(timeLimitInSeconds - currentTime, 0, timeLimitInSeconds);
 
-        if (currentTime >= timeUntilReveal) AnnounceTimePrintString(FormatTime(timeLeft));
+        if (currentTime >= timeUntilReveal) AnnounceTimePrintString?.Invoke(FormatTime(timeLeft));
 
         if (timeLeft > 0) return;
         if (!IsServer) return;

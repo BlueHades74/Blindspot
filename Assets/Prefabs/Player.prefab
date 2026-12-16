@@ -650,6 +650,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SwordDamage
   ShowTopMostFoldoutHeaderGroup: 1
   damage: 20
+  swordOriginator: 0
 --- !u!1 &1361263410370177104
 GameObject:
   m_ObjectHideFlags: 0
@@ -1742,7 +1743,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 666517350
+  GlobalObjectIdHash: 1147478329
   InScenePlacedSourceGlobalObjectIdHash: 666517350
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
