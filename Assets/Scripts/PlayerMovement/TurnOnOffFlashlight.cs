@@ -23,6 +23,9 @@ public class TurnOnOffFlashlight : NetworkBehaviour
         }
     }
 
+
+    // I think the serverRpc should be calling a function for the clients to
+    //call that turns off the flashlight
     [ServerRpc]
     private void ToggleFlashlightServerRpc(bool alreadyOn)
     {

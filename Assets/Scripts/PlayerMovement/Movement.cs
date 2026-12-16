@@ -50,4 +50,9 @@ public class Movement : NetworkBehaviour
 
         controller.Move(finalVelocity * Time.deltaTime);
     }
+
+    public void ZombieMoveSpeed()
+    {
+        moveSpeed = 8f;
+    }
 }
