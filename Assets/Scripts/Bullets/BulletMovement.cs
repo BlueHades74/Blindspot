@@ -6,6 +6,8 @@ public class BulletMovement : NetworkBehaviour
     [SerializeField] private float speed = 20f;
     [SerializeField] private float damage = 20;
 
+    private ulong bulletOriginator;
+
     // maybe use this for spawning particle effects on hits or something
     public static event System.Action OnBulletCollision;
 
@@ -20,12 +22,17 @@ public class BulletMovement : NetworkBehaviour
 
         if (other.gameObject.CompareTag("Player") || other.gameObject.CompareTag("Z Player"))
         {
-            other.gameObject.GetComponent<PlayerState>().TakeDamage(damage);
+            other.gameObject.GetComponent<PlayerState>().TakeDamage(damage, bulletOriginator);
         }
 
         if (NetworkObject != null && NetworkObject.IsSpawned)
         {
             NetworkObject.Despawn();
         }
+    }
+
+    public void SetOriginator(ulong id)
+    {
+        bulletOriginator = id;
     }
 }

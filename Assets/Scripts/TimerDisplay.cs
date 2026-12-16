@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class TimerDisplay : MonoBehaviour
 {
-    private TextMeshProUGUI visualText;
+    [SerializeField] private TextMeshProUGUI visualText;
 
     private void OnEnable()
     {

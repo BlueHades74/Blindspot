@@ -39,5 +39,8 @@ public class PlayerStatsDisplay : MonoBehaviour
     {
         clientID = id;
         playerName.text = data.ReturnName();
+        SetStat(0, data.ReturnGamesWon().ToString());
+        SetStat(1, data.ReturnSKills().ToString());
+        SetStat(2, data.ReturnIKills().ToString());
     }
 }
