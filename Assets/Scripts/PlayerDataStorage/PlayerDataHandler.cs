@@ -3,6 +3,7 @@ using UnityEngine;
 using Unity.Netcode;
 using static UnityEngine.Audio.GeneratorInstance;
 using UnityEngine.SceneManagement;
+using Unity.VisualScripting;
 
 public class PlayerDataHandler : NetworkBehaviour
 {
@@ -18,7 +19,7 @@ public class PlayerDataHandler : NetworkBehaviour
 
     private GameObject userInterfaceReader;
 
-    private bool changeUI;
+    private bool loadedThisScene;
 
     private void Awake()
     {
@@ -36,15 +37,21 @@ public class PlayerDataHandler : NetworkBehaviour
     private void OnEnable()
     {
         UIReader.AnnounceExistence += GetUI;
+
         VictoryTracker.AnnounceUninfectedWin += MatchEnded;
         VictoryTracker.AnnounceInfectedWin += MatchEnded;
+
+        CallMoveToGame.MoveToGame += JumpToBrianScene;
     }
 
     private void OnDisable()
     {
         UIReader.AnnounceExistence -= GetUI;
+
         VictoryTracker.AnnounceUninfectedWin -= MatchEnded;
         VictoryTracker.AnnounceInfectedWin -= MatchEnded;
+
+        CallMoveToGame.MoveToGame -= JumpToBrianScene;
     }
 
     public override void OnNetworkSpawn()
@@ -99,19 +106,13 @@ public class PlayerDataHandler : NetworkBehaviour
     private void GetUI(GameObject UI)
     {
         userInterfaceReader = UI;
-
-        if (changeUI)
-        {
-            changeUI = false;
-            ConnectionManager.singletonInstance.MoveUIToRoom();
-            if (IsClient) ImportDictionaryRpc();
-        }
     }
 
     public void JumpToBrianScene()
     {
         if (!IsServer) return;
 
+        loadedThisScene = false;
         NetworkManager.SceneManager.LoadScene("BrianRoomCopy", LoadSceneMode.Single);
     }
 
@@ -134,7 +135,9 @@ public class PlayerDataHandler : NetworkBehaviour
         }
         else
         {
+            if (loadedThisScene) return;
             QueueUIChangeRpc();
+            loadedThisScene = true;
         }
     }
 
@@ -158,7 +161,8 @@ public class PlayerDataHandler : NetworkBehaviour
     {
         yield return new WaitForSeconds(5);
 
-        NetworkManager.Singleton.SceneManager.LoadScene("TestLobby", LoadSceneMode.Single);
+        loadedThisScene = false;
+        if (IsServer) NetworkManager.Singleton.SceneManager.LoadScene("NetworklessLobby", LoadSceneMode.Single);
     }
 
     //RPCs 
@@ -181,6 +185,7 @@ public class PlayerDataHandler : NetworkBehaviour
     private void ImportDictionaryRpc(RpcParams rpcParams = default)
     {
         if (dataStorage.Count == 0) return;
+        Debug.LogWarning(rpcParams.Receive.SenderClientId);
 
         foreach (ulong key in dataStorage.Keys)
         {
@@ -203,9 +208,10 @@ public class PlayerDataHandler : NetworkBehaviour
     }
 
     [Rpc(SendTo.Everyone)]
-    private void QueueUIChangeRpc()
+    private void QueueUIChangeRpc(RpcParams rpcParams = default)
     {
-        changeUI = true;
+        ConnectionManager.singletonInstance.MoveUIToRoom();
+        ImportDictionaryRpc();
     }
 
     [Rpc(SendTo.SpecifiedInParams)]
