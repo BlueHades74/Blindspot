@@ -27,6 +27,7 @@ public class ConnectionManager : MonoBehaviour
         if (singletonInstance != null && singletonInstance != this) Destroy(gameObject);
 
         singletonInstance = this;
+        DontDestroyOnLoad(gameObject);
     }
 
     private void Start()
@@ -39,11 +40,15 @@ public class ConnectionManager : MonoBehaviour
     private void OnEnable()
     {
         UIReader.AnnounceExistence += GetUI;
+
+        CallResetNetwork.DestroyConnection += ClearConnection;
     }
 
     private void OnDisable()
     {
         UIReader.AnnounceExistence -= GetUI;
+
+        CallResetNetwork.DestroyConnection -= ClearConnection;
     }
 
     private void OnDestroy()

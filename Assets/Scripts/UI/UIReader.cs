@@ -57,7 +57,7 @@ public class UIReader : MonoBehaviour
     private void Start()
     {
         UpdateButtons();
-        AnnounceExistence.Invoke(gameObject);
+        AnnounceExistence?.Invoke(gameObject);
     }
 
     private void AcceptMessage(string message)
