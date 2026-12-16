@@ -20,7 +20,7 @@ public class BulletMovement : NetworkBehaviour
     {
         if (!IsServer) return;
 
-        if (other.gameObject.CompareTag("Player") || other.gameObject.CompareTag("Z Player"))
+        if (other.gameObject.CompareTag("Z Player"))
         {
             other.gameObject.GetComponent<PlayerState>().TakeDamage(damage, bulletOriginator);
         }
