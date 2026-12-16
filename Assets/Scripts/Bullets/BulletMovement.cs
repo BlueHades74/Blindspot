@@ -13,7 +13,18 @@ public class BulletMovement : NetworkBehaviour
 
     private void Update()
     {
-        transform.position += transform.forward * speed * Time.deltaTime;
+        float distance = speed * Time.deltaTime;
+
+        if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, distance))
+        {
+            if (!hit.collider.CompareTag("Ground"))
+            {
+                NetworkObject.Despawn();
+                return;
+            }
+        }
+
+        transform.position += transform.forward * distance;
     }
 
     private void OnTriggerEnter(Collider other)
