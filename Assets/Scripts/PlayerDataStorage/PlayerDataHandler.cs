@@ -21,6 +21,8 @@ public class PlayerDataHandler : NetworkBehaviour
 
     private bool loadedThisScene;
 
+    private string gameRoom = "LevelDesign";
+
     private void Awake()
     {
         PlayerDataHandler other = null;
@@ -113,12 +115,12 @@ public class PlayerDataHandler : NetworkBehaviour
         if (!IsServer) return;
 
         loadedThisScene = false;
-        NetworkManager.SceneManager.LoadScene("BrianRoomCopy", LoadSceneMode.Single);
+        NetworkManager.SceneManager.LoadScene(gameRoom, LoadSceneMode.Single);
     }
 
     private void LoadSceneDetails(string sceneName, LoadSceneMode loadSceneMode, List<ulong> clientsCompleted, List<ulong> clientsTimedOut)
     {
-        if (sceneName == "BrianRoomCopy")
+        if (sceneName == gameRoom)
         {
 
             Debug.Log("IN WORK ROOM");
