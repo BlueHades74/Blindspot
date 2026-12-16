@@ -1,5 +1,6 @@
 using Unity.Cinemachine;
 using Unity.Netcode;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,6 +15,8 @@ public class Movement : NetworkBehaviour
     private Vector2 moveInput;
     private float verticalVelocity;
 
+    private bool canMove = false;
+
     public override void OnNetworkSpawn()
     {
         // for other players, turn off monobehaviour methods
@@ -27,6 +30,16 @@ public class Movement : NetworkBehaviour
         playerCam.Priority = 5;
     }
 
+    private void OnEnable()
+    {
+        TimerScript.AnnounceGameStart += EnableMove;
+    }
+
+    private void OnDisable()
+    {
+        TimerScript.AnnounceGameStart -= EnableMove;
+    }
+
     public void OnMove(InputAction.CallbackContext context)
     {
         if (!IsOwner) return;
@@ -35,6 +48,7 @@ public class Movement : NetworkBehaviour
 
     private void Update()
     {
+        if (!canMove) return;
         if (!IsOwner) return;
 
         // Keep player snapped to ground and stairs
@@ -54,5 +68,10 @@ public class Movement : NetworkBehaviour
     public void ZombieMoveSpeed()
     {
         moveSpeed = 8f;
+    }
+
+    private void EnableMove()
+    {
+        canMove = true;
     }
 }

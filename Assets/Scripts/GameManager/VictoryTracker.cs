@@ -29,8 +29,11 @@ public class VictoryTracker : NetworkBehaviour
     private void SetUninfectedPlayerCount(int count)
     {
         if (!IsServer) return;
-        uninfectedPlayerCount.Value = count;
+        uninfectedPlayerCount.Value = count - 2;
         Debug.Log(uninfectedPlayerCount);
+
+        if (uninfectedPlayerCount.Value > 0) return;
+        AnnounceGameEndRpc(uninfectedPlayerCount.Value);
     }
 
     private void LowerUninfectedPlayerCount()
